@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Portafolio Comercial Azúcar Manuelita</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ===== VARIABLES Y RESET ===== */
+:root {
+  --green: #608d23;
+  --dark-green: #3d5e15;
+  --light-green: #8ab53a;
+  --orange: #e87714;
+  --dark-orange: #c25e0f;
+  --bg: #f4f7f0;
+  --white: #ffffff;
+  --card-bg: #ffffff;
+  --text: #222222;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --r: 10px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--text);font-size:14px;display:flex;flex-direction:column;align-items:center}
+
+/* ===== LAYOUT PRINCIPAL ===== */
+#app{width:100%;max-width:430px;height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--bg)}
+
+/* ===== HEADER ===== */
+.header{background:var(--dark-green);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;z-index:50;gap:8px}
+.header-logo{display:flex;align-items:center;gap:9px}
+.logo-icon{width:34px;height:34px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon svg{width:18px;height:18px;fill:#fff}
+.logo-text-main{color:#fff;font-weight:800;font-size:14px;line-height:1.1}
+.logo-text-sub{color:rgba(255,255,255,0.65);font-size:10px;font-weight:500}
+.score-chip{background:rgba(255,255,255,0.15);border-radius:20px;padding:5px 11px;display:flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.2)}
+.score-chip i{color:#facc15;font-size:12px}
+.score-chip span{color:#fff;font-size:12px;font-weight:700}
+
+/* ===== CONTENT AREA ===== */
+.content{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:14px}
+.content::-webkit-scrollbar{width:3px}
+.content::-webkit-scrollbar-track{background:transparent}
+.content::-webkit-scrollbar-thumb{background:var(--light-green);border-radius:2px}
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav{background:#fff;border-top:1px solid var(--border);display:flex;flex-shrink:0;z-index:50}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7px 4px 8px;cursor:pointer;transition:background 0.15s;border:none;background:none;gap:3px}
+.nav-item i{font-size:19px;color:#bbb;transition:color 0.15s}
+.nav-item span{font-size:9px;font-weight:600;color:#bbb;transition:color 0.15s;font-family:'Montserrat',sans-serif}
+.nav-item.active i,.nav-item.active span{color:var(--green)}
+.nav-item:active{background:var(--bg)}
+
+/* ===== SECTION TITLES ===== */
+.section-title{font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px;margin-top:4px}
+
+/* ===== CARDS ===== */
+.card{background:var(--card-bg);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.card-tap{cursor:pointer;transition:transform 0.12s,box-shadow 0.12s}
+.card-tap:active{transform:scale(0.98);box-shadow:var(--shadow-lg)}
+
+/* ===== HERO BANNER ===== */
+.hero{background:linear-gradient(135deg,var(--dark-green) 0%,var(--green) 60%,var(--light-green) 100%);border-radius:14px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-20px;top:-20px;width:110px;height:110px;background:rgba(255,255,255,0.07);border-radius:50%}
+.hero::before{content:'';position:absolute;right:20px;bottom:-30px;width:80px;height:80px;background:rgba(255,255,255,0.05);border-radius:50%}
+.hero-label{color:rgba(255,255,255,0.75);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin-bottom:3px}
+.hero-title{color:#fff;font-size:19px;font-weight:800;line-height:1.2;margin-bottom:12px}
+.hero-title span{color:#facc15}
+.hero-badge{background:rgba(0,0,0,0.25);border-radius:8px;padding:8px 12px;display:inline-flex;align-items:center;gap:8px}
+.hero-badge i{color:#facc15;font-size:14px}
+.hero-badge-text{color:#fff;font-size:11px}
+.hero-badge-text strong{font-size:14px;display:block;line-height:1}
+
+/* ===== MODULE TILES (HOME) ===== */
+.mod-tile{display:flex;align-items:center;gap:13px;padding:13px 14px;margin-bottom:10px}
+.mod-icon{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mod-icon i{font-size:21px}
+.mod-info{flex:1}
+.mod-info h3{font-size:13px;font-weight:700;color:var(--dark-green);margin-bottom:2px}
+.mod-info p{font-size:11px;color:var(--text-muted);font-weight:500}
+.mod-arrow{color:#ddd;font-size:12px}
+
+/* ===== QUIZ GAME TILE ===== */
+.game-tile{display:flex;align-items:center;gap:13px;padding:13px 14px;border-left:4px solid var(--orange)}
+.game-icon{width:46px;height:46px;border-radius:11px;background:rgba(232,119,20,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.game-icon i{font-size:21px;color:var(--orange)}
+.game-info h3{font-size:13px;font-weight:700;color:var(--dark-orange)}
+.game-info p{font-size:11px;color:var(--text-muted);font-weight:500}
+
+/* ===== PRODUCT ACCORDION ===== */
+.accordion-item{margin-bottom:10px;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.acc-head{background:#fff;padding:13px 14px;display:flex;align-items:center;gap:11px;cursor:pointer;border:none;width:100%;text-align:left;font-family:'Montserrat',sans-serif}
+.acc-head-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.acc-head-icon i{font-size:16px}
+.acc-head-text{flex:1;font-weight:700;color:var(--dark-green);font-size:13px}
+.acc-head .chevron{color:#bbb;font-size:12px;transition:transform 0.25s}
+.acc-head.open .chevron{transform:rotate(180deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.2s}
+.acc-body.open{max-height:3000px;padding:4px 12px 14px}
+.product-card{border:1.5px solid var(--border);border-radius:9px;padding:12px;margin-bottom:8px}
+.product-card:last-child{margin-bottom:0}
+.product-name{font-weight:700;color:var(--dark-green);font-size:13px;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.product-name .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.tag-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.tag{font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px}
+.tag-attr{background:rgba(96,141,35,0.12);color:var(--dark-green)}
+.tag-use{background:rgba(232,119,20,0.12);color:var(--dark-orange)}
+.tag-dif{background:rgba(61,94,21,0.1);color:var(--dark-green)}
+.tip-box{border-radius:0 7px 7px 0;padding:8px 10px;margin-top:6px}
+.tip-label{font-size:10px;font-weight:700;margin-bottom:2px;display:flex;align-items:center;gap:4px}
+.tip-text{font-size:11px;color:#444;line-height:1.5}
+.section-badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;color:var(--text-muted)}
+
+/* ===== DETAIL SCREEN ===== */
+.back-btn{width:34px;height:34px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow);border:none;flex-shrink:0}
+.back-btn i{color:var(--dark-green);font-size:13px}
+.detail-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.detail-title{font-size:16px;font-weight:800;color:var(--dark-green)}
+.detail-sub{font-size:11px;color:var(--text-muted);font-weight:500}
+
+/* ===== PRODUCT FULL CARD ===== */
+.prod-full{border-radius:12px;overflow:hidden;margin-bottom:12px;box-shadow:var(--shadow)}
+.prod-full-head{padding:12px 14px;display:flex;align-items:center;gap:10px}
+.prod-full-num{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:12px;flex-shrink:0}
+.prod-full-name{color:#fff;font-weight:700;font-size:13px;flex:1}
+.prod-full-body{background:#fff;padding:12px 14px}
+.prod-section-label{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;margin-top:8px}
+.check-row{display:flex;align-items:flex-start;gap:7px;margin-bottom:5px}
+.check-row i{font-size:10px;margin-top:3px;flex-shrink:0}
+.check-row span{font-size:12px;color:#333;line-height:1.45}
+.dif-box{border-radius:7px;padding:8px 10px;margin-top:2px}
+.dif-box .dif-title{font-size:10px;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.tip-full-box{border-left:3px solid;border-radius:0 7px 7px 0;padding:9px 11px;margin-top:8px}
+.tip-full-label{font-size:10px;font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:4px}
+.tip-full-text{font-size:11px;color:#555;line-height:1.5}
+
+/* ===== GUIÓN SECTION ===== */
+.guion-card{background:#fff;border-radius:12px;overflow:hidden;margin-bottom:10px;box-shadow:var(--shadow)}
+.guion-header{padding:11px 14px;display:flex;align-items:center;gap:8px}
+.guion-header span{color:#fff;font-weight:700;font-size:12px}
+.guion-step{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;gap:10px}
+.guion-step:last-child{border-bottom:none}
+.guion-step-icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.guion-step-content h4{font-size:12px;font-weight:700;color:var(--dark-green);margin-bottom:3px}
+.guion-step-content p{font-size:11px;color:#555;line-height:1.5;font-style:italic}
+
+/* ===== QUIZ ===== */
+.quiz-wrap{display:flex;flex-direction:column;height:100%}
+.quiz-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.quiz-counter{font-size:12px;color:var(--text-muted);font-weight:600}
+.quiz-pts{background:#fff;border-radius:20px;padding:4px 11px;display:flex;align-items:center;gap:5px;box-shadow:var(--shadow)}
+.quiz-pts i{color:#facc15;font-size:11px}
+.quiz-pts span{font-size:12px;font-weight:700;color:var(--dark-green)}
+.quiz-progress{background:#dce8c4;border-radius:8px;height:6px;margin-bottom:14px;overflow:hidden}
+.quiz-progress-bar{background:var(--green);height:100%;border-radius:8px;transition:width 0.4s ease}
+.quiz-type-badge{display:inline-block;font-size:10px;font-weight:700;padding:4px 10px;border-radius:6px;margin-bottom:10px}
+.quiz-question{background:#fff;border-radius:12px;padding:15px;margin-bottom:13px;box-shadow:var(--shadow);font-size:14px;font-weight:600;color:#1a1a1a;line-height:1.55}
+.opt-btn{width:100%;background:#fff;border:2px solid var(--border);border-radius:var(--r);padding:12px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#333;transition:all 0.15s;font-family:'Montserrat',sans-serif;margin-bottom:8px;text-align:left}
+.opt-btn:active{transform:scale(0.98)}
+.opt-letter{width:27px;height:27px;border-radius:50%;border:2px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:#888;transition:all 0.15s}
+.opt-btn.correct{border-color:#16a34a;background:#f0fdf4}
+.opt-btn.correct .opt-letter{background:#16a34a;border-color:#16a34a;color:#fff}
+.opt-btn.wrong{border-color:#dc2626;background:#fef2f2}
+.opt-btn.wrong .opt-letter{background:#dc2626;border-color:#dc2626;color:#fff}
+.opt-btn.disabled{pointer-events:none;opacity:0.65}
+.tf-row{display:flex;gap:10px}
+.tf-btn{flex:1;background:#fff;border:2px solid var(--border);border-radius:var(--r);padding:18px 10px;text-align:center;cursor:pointer;font-weight:700;font-size:14px;transition:all 0.15s;font-family:'Montserrat',sans-serif;border-radius:12px}
+.tf-btn i{display:block;font-size:24px;margin-bottom:6px}
+.tf-btn.verdadero{color:var(--dark-green)}
+.tf-btn.falso{color:#dc2626}
+.tf-btn.correct{border-color:#16a34a;background:#f0fdf4}
+.tf-btn.wrong{border-color:#dc2626;background:#fef2f2}
+.tf-btn.disabled{pointer-events:none}
+.feedback-box{border-radius:9px;padding:10px 13px;margin-top:10px;display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.5}
+.feedback-box.ok{background:#f0fdf4;border:1.5px solid #86efac;color:#15803d}
+.feedback-box.fail{background:#fef2f2;border:1.5px solid #fca5a5;color:#b91c1c}
+.feedback-box i{font-size:16px;flex-shrink:0;margin-top:1px}
+.next-btn{width:100%;background:var(--green);color:#fff;border:none;border-radius:var(--r);padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Montserrat',sans-serif;margin-top:10px;transition:background 0.15s}
+.next-btn:active{background:var(--dark-green)}
+
+/* ===== RESULT SCREEN ===== */
+.result-hero{border-radius:14px;padding:26px 20px;text-align:center;margin-bottom:14px}
+.result-emoji{font-size:52px;margin-bottom:8px}
+.result-pct{font-size:28px;font-weight:800;margin-bottom:4px}
+.result-msg{font-size:13px;line-height:1.55;margin-bottom:14px}
+.result-stats{display:flex;justify-content:center;gap:24px}
+.stat-item{text-align:center}
+.stat-num{font-size:22px;font-weight:800}
+.stat-label{font-size:10px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:0.5px}
+.stat-divider{width:1px;background:rgba(0,0,0,0.1);align-self:stretch}
+.celeb-banner{background:var(--dark-green);border-radius:12px;padding:13px;text-align:center;margin-bottom:12px}
+.celeb-banner p{color:rgba(255,255,255,0.85);font-size:12px;margin-top:4px}
+.record-badge{background:#fef9c3;border-radius:8px;padding:9px 12px;font-size:12px;color:#92400e;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.action-btn{width:100%;border:none;border-radius:var(--r);padding:13px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Montserrat',sans-serif;margin-bottom:8px;transition:all 0.15s}
+.action-btn:active{opacity:0.85}
+.action-btn.primary{background:var(--orange);color:#fff}
+.action-btn.secondary{background:#fff;color:var(--dark-green);border:2px solid var(--green)}
+
+/* ===== NOVEDADES ===== */
+.news-card{background:#fff;border-radius:12px;overflow:hidden;margin-bottom:12px;box-shadow:var(--shadow)}
+.news-head{padding:10px 14px;display:flex;align-items:center;gap:7px}
+.news-head span{color:#fff;font-weight:700;font-size:11px}
+.news-head i{color:#fff;font-size:12px}
+.news-body{padding:13px 14px}
+.news-body h3{font-weight:700;color:#1a1a1a;font-size:13px;margin-bottom:5px}
+.news-body p{font-size:12px;color:#555;line-height:1.6}
+.new-tag{display:inline-block;background:var(--orange);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.admin-tip{background:#f0f7e6;border-radius:9px;padding:11px 13px;border:1.5px dashed var(--green)}
+.admin-tip h4{font-size:11px;font-weight:700;color:var(--dark-green);margin-bottom:3px}
+.admin-tip p{font-size:11px;color:#555}
+
+/* ===== COMPARATIVO ===== */
+.comp-table{width:100%;border-collapse:collapse;font-size:11px}
+.comp-table th{background:var(--dark-green);color:#fff;padding:8px 6px;text-align:center;font-weight:700;font-size:10px}
+.comp-table th:first-child{text-align:left;border-radius:8px 0 0 0}
+.comp-table th:last-child{border-radius:0 8px 0 0}
+.comp-table td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--border);font-weight:500;color:#444}
+.comp-table td:first-child{text-align:left;font-weight:600;color:var(--dark-green)}
+.comp-table tr:last-child td{border-bottom:none}
+.comp-table tr:nth-child(even) td{background:#f9fbf6}
+.yes-chip{color:var(--green);font-weight:700}
+.no-chip{color:#dc2626;font-weight:700}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--dark-green);color:#fff;padding:10px 18px;border-radius:30px;font-size:12px;font-weight:600;opacity:0;transition:all 0.3s;z-index:200;white-space:nowrap;max-width:90%;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== CONFETTI ===== */
+.confetti-piece{position:fixed;width:8px;height:8px;opacity:0;pointer-events:none;z-index:300;border-radius:2px}
+@keyframes confetti-fall{0%{opacity:1;transform:translateY(-10px) rotate(0deg)}100%{opacity:0;transform:translateY(100vh) rotate(720deg)}}
+
+/* ===== BLANK QUIZ ===== */
+.blank-input{border:2px solid var(--green);border-radius:6px;padding:4px 8px;font-size:14px;font-weight:700;font-family:'Montserrat',sans-serif;color:var(--dark-green);background:#f0f7e6;text-align:center;min-width:80px;max-width:120px;outline:none}
+.blank-input:focus{border-color:var(--orange)}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- Header -->
+  <header class="header">
+    <img src="data:image/jpeg;base64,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" alt="Manuelita" style="height:36px;object-fit:contain;border-radius:4px">
+    <div class="score-chip">
+      <i class="fa-solid fa-star"></i>
+      <span id="hdr-score">0</span>
+    </div>
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAkACQAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCADcApgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9U6KKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiuR8d/Ffwr8Nrbzdf1iCzlIylqp3zyf7sYy344x7182ePP23766aS38IaOllFyBfal88h9xGpwPxJ+ld1DBV8TrCOnfocdbF0aGk5a9up9fSzRwRtJK6xxqMs7nAA9zXnPin9or4feEmeO58Q293cJ1g08G4bPplMgfiRXwX4r+JPijx3MZNe1y81FSciGSTES/SMYUflWBHywRRlj0UdTXvUskita0/u/wAzxqmbN6Uo/efYOvftvaXEzponhu7u/wC7LezLCP8AvlQx/UVwmqftk+Nr4kWdnpWmr22wtKw/Fmx+leUaD8K/GXiQK2m+GNUuY26SfZmRP++mwP1rt7H9lr4i3EYkm0q2sEPe7vYlx+RNdiwuX0NJWv5s5XiMdW1je3khl3+0t8Rr8knxE0APaC2hT/2WqP8AwvX4gO2T4s1D8GUf0roI/wBlzxOpxLrXhuBu6vqPI/8AHaeP2XPF7j/Rb3Qr4/3YNQBP6qK0U8AtuX7kZOGMe/N97MW2+PXxAtzlfFN63/XQI/8ANa6LTP2o/H9iy+bqFrfKP4bm0Tn8U2msHVf2fPiFoqlpfDc9wg/is5En/RST+lcTe6fd6Tcm3vrWeynHWK4jaNvyIFaqlhK3wxi/Sxg6mKo/E5L1ufSHh/8AbGulZV1rw7FIveWwmKkf8BbP/oVeueEPj54M8YukMGqCwu34FtqA8lifQE/KfwNfCKNUynPXpXJVyrDz+Fcr8jppZniIfE+ZeZ+lYIIBByD3FLXw18O/jh4m+H0kcUN0dR0sHDWF2xZAP9huqfhx7V9afDj4p6J8TNOM2nSmK7jAM9jMQJYvf3X/AGh+nSvm8VgKuF956x7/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e8X3x+RHvX2dLH4TGx5J2T7P9P6ufJVMDisHLmhqu6Nv/hZfwO8aESeIvh3qfhW+bmSfwxdgxE9yI2KhfoFNX1H7NSRbxqPjgt/zz2Jn/wBAx+tfOVxbzWNw0FzDJbTqcNFMhR1PuDyKVTXX9Uj9mckvX/O5z/W5fajF/L/Kx9DJ8Wfg54LO/wAL/Dy/8R3y8x3Xii6BjU9iYlLKfyFbF7+27qmu6Oulax4D8NalpowPsbrIIcDoNhLDivmVTUimk8DQlrNOT7tv/MaxtZaRaS8kj3+P9p3SYMG0+EHgmBh0LWgf/wBlFPb9sLxbarjRtB8L+Hx2NjpgBH5sR+leBqalU0fUsP1jf1u/zF9br9JW+5Hp/iD9o/4leJw63ni+/ijbrHZFbZcen7sKa4C5vJ7+4ae6nluZ25aWZy7H6k80zTNOvNYuFgsLSe+nJwI7aJpGP4KCa9W8Ifsq/EvxcUZPDz6Tbtj9/qzi3AHrsOX/APHatvD4Va2j9yElWxD6y+9nlamrVnbTX1zHb20MlzcSHakMKF3c+gA5NfYXgj9gvTrUxz+LPEM1+w5a00xPKj+hkbLEfQLX0R4J+FvhT4dW/leHtDtNObGGnRN0z/70jZY/ia8mvnNCnpTXM/uR6dHKq09anur72fF/w1/Y68ZeMTFc62F8LaY2CftS77lh7RA/L/wIj6GvrX4Y/AXwf8Ko0k0rTxcaljDaneYknPrg4wg9lA/GvRaK+ZxOYV8TpJ2XZH0GHwNHD6xV33YUUUV5p6AUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAGJ4i8E+HvF0Rj1vQ9O1dMYxe2qS4+hYHFeZ6z+x98JtZLMfCyWLn+KxuZYf/HQ2P0r2eit6derS+CbXozGdGlU+OKfyPnG4/YK+GcxJjl1239o75SB/30hqKP8AYG+HCNlr7xA49DeRD+UVfSdFdP8AaGK/5+M5/qOG/wCfaPAdP/Yg+F1kwMllqV7jtcX7gH/vjbXZaL+zX8MdAZXtfBmmu69GukNwf/IhavTKKyli8RP4qj+9mkcLQh8MF9xT0zRtP0WAQ6fY21hCP+WdtCsa/koFXKKK5W29WdKVtgooopDCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//2Q==" alt="Eficacia" style="height:30px;object-fit:contain;border-radius:4px;background:#fff;padding:2px 5px">
+  </header>
+
+  <!-- Main content -->
+  <div class="content" id="content-area"></div>
+
+  <!-- Bottom nav -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="goTo('home')">
+      <i class="fa-solid fa-house"></i><span>Inicio</span>
+    </button>
+    <button class="nav-item" id="nav-modules" onclick="goTo('modules')">
+      <i class="fa-solid fa-book-open"></i><span>Módulos</span>
+    </button>
+    <button class="nav-item" id="nav-quiz" onclick="startQuiz()">
+      <i class="fa-solid fa-gamepad"></i><span>Juegos</span>
+    </button>
+    <button class="nav-item" id="nav-news" onclick="goTo('news')">
+      <i class="fa-solid fa-newspaper"></i><span>Novedades</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   DATOS DEL PORTAFOLIO – Extraídos del PDF oficial 2026
+   ============================================================ */
+const PORTFOLIO = {
+  modules: [
+    {
+      id: 'mod1',
+      name: 'Dulce Tradición',
+      subtitle: 'Para todos los días',
+      icon: 'fa-bread-slice',
+      color: '#3d5e15',
+      bg: 'rgba(61,94,21,0.1)',
+      products: [
+        {
+          name: 'Azúcar Alta Pureza',
+          type: 'Azúcar Refinada',
+          presentaciones: ['Sticks 5g', '500g', '1kg', '2kg', '2.5kg', '5kg'],
+          atributos: [
+            'Sin aditivos químicos – proceso físico de refinación',
+            'Doble cristalización y filtración por carbón activado',
+            '99.8% de sacarosa',
+            'Empaques 100% reciclables con -25% menos plástico',
+            'Certificaciones ISO, Icontec y Kosher',
+            'Realza y respeta el sabor de los alimentos'
+          ],
+          usos: ['Endulzar bebidas frías y calientes','Preparaciones diarias y postres','Pastillaje, mentas, chicles e industria farmacéutica'],
+          diferencial: ['Proceso libre de Azúfre (sulfitos)','Certificación BONSUCRO','Blanco excepcional: 60 Icumsa (ICUMSA*)'],
+          competencia: 'Incauca, Río Paila, Mayagüez',
+          tip: 'El diferencial más fuerte es el proceso LIBRE DE AZUFRE y el BONSUCRO. Al mencionarlo en el lineal resalte que la Alta Pureza "cuida el sabor sin dejar residuos químicos".'
+        },
+        {
+          name: 'Azúcar Morena',
+          type: 'Azúcar Morena',
+          presentaciones: ['500g', '1kg', '2kg', '2.5kg'],
+          atributos: [
+            'Sabor y olor de caña – color especial para caramelizar',
+            'Sacarosa mínima del 98%',
+            'Baja humedad: menos aterronamiento',
+            'Certificaciones ISO, Icontec y Kosher',
+            'Empaques 100% reciclables, -25% menos plástico'
+          ],
+          usos: ['Preparaciones con color caramelo','Postres, crispetas, carnes y más','Consumidores leales al sabor de la caña'],
+          diferencial: ['Cristales más pequeños = mejor disolución','Proceso libre de Azúfre (sulfitos)','Certificación BONSUCRO'],
+          competencia: 'Incauca, Río Paila, Mayagüez',
+          tip: 'Destaque que sus cristales finos se disuelven más rápido que los de la competencia. Ideal para clientes que buscan sabor auténtico de caña sin grumos.'
+        }
+      ]
+    },
+    {
+      id: 'mod2',
+      name: 'Cocina Creativa',
+      subtitle: 'Repostería y pastelería',
+      icon: 'fa-cookie-bite',
+      color: '#c25e0f',
+      bg: 'rgba(232,119,20,0.1)',
+      products: [
+        {
+          name: 'Azúcar Pulverizada',
+          type: 'Azúcar Pulverizada',
+          presentaciones: ['500g', '2.5kg', '5kg'],
+          atributos: [
+            'Mezcla de Azúcar refinado 5X y almidón de maíz',
+            'Color blanco, textura superfina',
+            'Sin aditivos químicos – proceso físico de refinación',
+            'Empaques 100% reciclables, -25% menos plástico',
+            'Certificaciones ISO, Icontec y Kosher'
+          ],
+          usos: ['Recetas de repostería y pastelería','Cremados','Decoración y espolvorear'],
+          diferencial: ['Proceso libre de Azúfre (sulfitos)','Certificación BONSUCRO','Competencia: Colombina e Incauca – NUEVA en el mercado'],
+          competencia: 'Colombina e Incauca',
+          tip: 'Es NUEVA en el portafolio. Argumento ganador: "textura 5X más fina para acabados perfectos en repostería sin sabor residual". Ideal para impulsar en panaderías y tiendas especializadas.'
+        },
+        {
+          name: 'Azúcar Dilufácil',
+          type: 'Azúcar de Grano Fino',
+          presentaciones: ['1kg', '2kg'],
+          atributos: [
+            'Cristales más finos que aportan rápida disolución',
+            'Puntos de cremado más rápidos y homogéneos',
+            '99.8% de sacarosa',
+            'Empaques 100% reciclables, -25% menos plástico',
+            'Certificaciones ISO, Icontec y Kosher'
+          ],
+          usos: ['Repostería y pastelería para cremados homogéneos y brillantes','Coctelería y bebidas por su fácil disolución'],
+          diferencial: ['ÚNICA en el mercado con grano fino','Cristales más finos vs azúcar refinado de la competencia','Certificación BONSUCRO'],
+          competencia: 'Sin competencia directa – posición única',
+          tip: 'Argumento irresistible: "Es la única en Colombia con ese grano". Para bares, cafeterías y reposteros profesionales es un diferenciador de productividad: disuelve más rápido = ahorra tiempo.'
+        }
+      ]
+    },
+    {
+      id: 'mod3',
+      name: 'Dulce Bienestar',
+      subtitle: 'Conscientes y sostenibles',
+      icon: 'fa-leaf',
+      color: '#1e6b3a',
+      bg: 'rgba(30,107,58,0.1)',
+      products: [
+        {
+          name: 'Azúcar Orgánica',
+          type: 'Azúcar Orgánica Certificada',
+          presentaciones: ['Sticks 5g (150 y 50 ud)', '800g', '3kg'],
+          atributos: [
+            'Proceso productivo 100% sostenible',
+            'Sacarosa del 99.4%',
+            'Natural, sostenible y sin uso de agroquímicos',
+            'Empaques 100% reciclables con papel de caña',
+            'Certificaciones mundiales para productos orgánicos'
+          ],
+          usos: ['Endulzar todo tipo de alimentos','Bebidas frías y calientes'],
+          diferencial: ['Empaque 100% en Papel (único en el mercado)','Certificación BONSUCRO + USDA Organic + Non-GMO + Kosher + Halal','Competencia: Providencia e Incauca'],
+          competencia: 'Providencia e Incauca',
+          certificaciones: ['USDA Organic','CO-BIO-149 Colombia Agriculture','Alimento Ecológico','BONSUCRO','V-Label EU','Halal','Non-GMO Project','Organic Biologique Canada','Control Union – JAS','Kosher'],
+          tip: 'Consumidores de tiendas naturistas, farmacias y supermercados premium. El empaque de papel biodegradable (se degrada en 1 año vs 150 años del plástico) es el cierre emocional más poderoso.'
+        },
+        {
+          name: 'Endulzante Line',
+          type: 'Stevia Orgánica + Azúcar',
+          presentaciones: ['850g (con Alta Pureza)', '454g (con Morena)'],
+          atributos: [
+            'Azúcar Manuelita + Extracto de Estevia orgánica (edulcorante natural)',
+            'Una cucharadita de Line endulza igual a DOS de azúcar tradicional',
+            'Mayor rendimiento en uso',
+            '50% menos de calorías por porción vs azúcar tradicional',
+            'Sin el sabor residual de la estevia'
+          ],
+          usos: ['Bebidas: jugos, café, aromáticas','Preparaciones sencillas y balanceadas'],
+          diferencial: ['50% menos calorías sin sabor residual','Fórmula natural (sin sacarina ni aspartamo)','Target: deportistas y personas conscientes de su nutrición'],
+          competencia: 'Endulzantes artificiales y marcas de stevia pura',
+          tip: 'SIN restricciones pero NO apto para diabéticos. Para cerrar: "endulza igual pero con la mitad de calorías y sin el amargor de la estevia pura". Ideal en sección saludable.'
+        },
+        {
+          name: 'Endulzante Free 0% Calorías',
+          type: 'Sweetener – Estevia + Eritritol',
+          presentaciones: ['200g (200 porciones)'],
+          atributos: [
+            'Endulzante natural con Estevia orgánica y Eritritol (100% natural)',
+            'Nueva fórmula: mejor sabor, poco sabor residual de la estevia',
+            '0% calorías',
+            '1g de Free (0 cal) endulza igual a 5g de azúcar tradicional (20 cal)'
+          ],
+          usos: ['Bebidas: jugos, café, aromáticas','Preparaciones sencillas y balanceadas','Dietas específicas para pacientes'],
+          diferencial: ['0% calorías – apto para DIABÉTICOS','Edulcorante 100% natural sin sacarina','Nueva fórmula con menos sabor residual'],
+          competencia: 'Splenda, D´Stevia, Natursweet',
+          tip: 'APTO PARA DIABÉTICOS – única en el portafolio con esta propiedad. Posicionar en farmacias, zona dietética y junto a endulzantes artificiales. El argumento es natural + cero calorías.'
+        },
+        {
+          name: 'Azúcar Dorada Natural ★ NUEVA',
+          type: 'Golden Brown Sugar',
+          presentaciones: ['454g', '907g', '1.8kg (4lb)'],
+          atributos: [
+            'Natural, menos procesada que el azúcar blanca refinada',
+            'Respeta y realza el sabor y el color de las preparaciones',
+            'Grano de fácil disolución',
+            'Color dorado natural proveniente de la caña',
+            'Empaque 100% en Papel – "Despega, desdobla y disfruta"',
+            'Comprometido con la sostenibilidad'
+          ],
+          usos: ['Preparaciones diarias, bebidas, postres, salsas','Directamente de la cocina a la mesa'],
+          diferencial: ['ÚNICA azúcar del mercado empacada 100% en Papel','Empaque biodegradable: 1 año vs 150 años del plástico','Papel de bosques gestionados sosteniblemente','Nueva subcategoría DORADAS en la góndola'],
+          competencia: 'Azúcar blanca de Incauca, Riopaila, Mayagüez, Providencia',
+          tip: 'Argumento estrella del año: "Lo mejor del azúcar blanca, ahora menos procesada". Usar el guión de impulso para lineal. El empaque de papel es el hook visual más poderoso.'
+        },
+        {
+          name: 'Azúcar Blanca Natural',
+          type: 'Rustic White Sugar',
+          presentaciones: ['454g', '907g', '1.8kg (4lb)'],
+          atributos: [
+            'Sin aditivos químicos – respeta el sabor natural',
+            'Realza el color de las preparaciones',
+            'Empaque práctico que no necesita ser reenvasado',
+            'De la cocina a la mesa directamente',
+            'Empaque 100% en Papel – sostenible'
+          ],
+          usos: ['Preparaciones diarias, bebidas, postres, salsas'],
+          diferencial: ['Empaque 100% en Papel biodegradable','Sin aditivos vs competencia blanca tradicional','Para quien busca blanco tradicional + sostenibilidad'],
+          competencia: 'Blancas de Incauca, Riopaila, Mayagüez, Providencia',
+          tip: 'Si el cliente prefiere el color blanco de siempre, esta es la respuesta. Mismo mensaje de sostenibilidad + empaque en papel. Argumento: "blanca natural, sin química, sin plástico".'
+        }
+      ]
+    }
+  ],
+
+  guion: [
+    { icon: '🔴', title: 'ENGANCHE', text: '"Señora/señor, una pregunta rápida… ¿usted consume azúcar blanca?" (espera el Sí)', bg: '#dc262615', iconBg: '#fee2e2' },
+    { icon: '🌿', title: 'PRESENTACIÓN', text: '"Le presento el azúcar blanca más natural del mercado: Azúcar Manuelita Dorada Natural. Es la misma que usted usa, pero menos procesada, conserva el color dorado y no cambia el sabor de sus preparaciones."', bg: '#f0fdf415', iconBg: '#dcfce7' },
+    { icon: '💡', title: 'QUITAR EL MIEDO', text: '"Endulza igual que la blanca, se disuelve fácil en café, jugos o postres porque tiene un grano sueltico."', bg: '#fef9c315', iconBg: '#fef9c3' },
+    { icon: '🌍', title: 'DIFERENCIADOR EMOCIONAL', text: '"Y mire esto: el empaque es 100% en papel. Ayuda a cuidar el medio ambiente. Mucha gente se está cambiando a este azúcar."', bg: '#eff6ff15', iconBg: '#dbeafe' },
+    { icon: '🛒', title: 'CIERRE ASUMIDO', text: '"Llévese una para que la pruebe esta semana."', bg: '#f0f7e615', iconBg: '#dcfce7' },
+    { icon: '💰', title: 'CIERRE DE VENTA', text: 'Impulso con descuento: "Hoy está en promoción." | Impulso con regalo: "Hoy por la compra de una, lleva gratis este obsequio."', bg: '#fef3c715', iconBg: '#fef3c7' }
+  ],
+
+  comparativo: [
+    { char: 'Color (Icumsa)', ap: 'Max 60', mo: '4500–5500', do: '500–1200', bn: 'Max 180' },
+    { char: 'Sacarosa mín.', ap: '99.8%', mo: '96%', do: '96%', bn: '99.6%' },
+    { char: 'Material empaq.', ap: 'Plástico PE', mo: 'Plástico PE', do: 'Celulosa', bn: 'Celulosa' },
+    { char: 'Biodegradable', ap: 'NO', mo: 'NO', do: 'SÍ', bn: 'SÍ' },
+    { char: 'Degradación', ap: '~10 años', mo: '~10 años', do: '~1 año', bn: '~1 año' },
+    { char: 'Reciclabilidad', ap: '100%', mo: '100%', do: '100%', bn: '100%' }
+  ],
+
+  quizzes: [
+    // Selección múltiple
+    { type: 'mc', q: '¿Cuál es el porcentaje de sacarosa del Azúcar Alta Pureza Manuelita?', opts: ['95.5%','99.8%','98.2%','97.0%'], ans: 1, exp: 'El Azúcar Alta Pureza tiene un mínimo de 99.8% de sacarosa, el más alto del portafolio.' },
+    { type: 'mc', q: '¿Qué hace única en el mercado al Azúcar Dilufácil de Manuelita?', opts: ['Su color dorado','Sus cristales más finos que cualquier competidor','Su empaque en papel','Su certificación USDA Organic'], ans: 1, exp: 'Dilufácil tiene cristales más finos que cualquier azúcar refinada del mercado, aportando disolución rápida.' },
+    { type: 'mc', q: '¿En cuánto tiempo se degrada el empaque de papel de las azúcares Dorada y Blanca Natural?', opts: ['5 años','10 años','1 año','6 meses'], ans: 2, exp: 'El empaque de celulosa se degrada en aproximadamente 1 año, vs 150 años del plástico tradicional.' },
+    { type: 'mc', q: '¿Cuántas calorías menos tiene el Endulzante Line vs el azúcar tradicional?', opts: ['25% menos','30% menos','50% menos','70% menos'], ans: 2, exp: 'Azúcar Line ofrece 50% menos calorías por porción gracias a su mezcla con Estevia orgánica.' },
+    { type: 'mc', q: '¿Cuál producto Manuelita es APTO PARA DIABÉTICOS?', opts: ['Azúcar Line','Azúcar Orgánica','Endulzante Free 0%','Azúcar Dilufácil'], ans: 2, exp: 'Solo el Endulzante Free (estevia + eritritol, 0% calorías) es apto para diabéticos.' },
+    { type: 'mc', q: '¿Qué presentaciones tiene la Azúcar Dorada Natural?', opts: ['500g, 1kg y 5kg','454g, 907g y 1.8kg','250g, 500g y 1kg','1kg, 2kg y 5kg'], ans: 1, exp: 'La Azúcar Dorada Natural viene en 454g, 907g y 1.8kg (4 lb).' },
+    { type: 'mc', q: 'El Azúcar Pulverizada Manuelita es mezcla de azúcar refinado 5X con:', opts: ['Almidón de yuca','Almidón de maíz','Almidón de papa','Almidón de trigo'], ans: 1, exp: 'La Pulverizada es mezcla de azúcar refinado 5X con almidón de maíz, aportando textura superfina.' },
+    { type: 'mc', q: '¿Cuál es el Icumsa (color) del Azúcar Alta Pureza?', opts: ['Máximo 60 UI','Entre 500–1200 UI','Entre 4500–5500 UI','Máximo 180 UI'], ans: 0, exp: 'Alta Pureza tiene máximo 60 Icumsa, el color más blanco del portafolio.' },
+    { type: 'mc', q: '¿Qué marca es competencia directa del Azúcar Orgánica Manuelita?', opts: ['Colombina','Providencia e Incauca','Solo Incauca','Splenda'], ans: 1, exp: 'La competencia de Azúcar Orgánica es Providencia e Incauca en el segmento orgánico.' },
+    { type: 'mc', q: 'En el guión de impulso, ¿cuál es el PRIMER paso para frenar al cliente?', opts: ['Mostrar el empaque','Preguntar si consume azúcar blanca','Dar una degustación','Mencionar el precio'], ans: 1, exp: 'El ENGANCHE consiste en preguntar "¿usted consume azúcar blanca?" para iniciar la conversación.' },
+    // Verdadero / Falso
+    { type: 'tf', q: 'La Azúcar Orgánica Manuelita usa empaques 100% en papel de caña.', ans: true, exp: 'Verdadero. El empaque de la Orgánica es 100% reciclable hecho con papel de caña.' },
+    { type: 'tf', q: 'El Endulzante Line es apto para diabéticos.', ans: false, exp: 'Falso. Line no es apto para diabéticos; sin restricciones en consumo general. El apto para diabéticos es FREE.' },
+    { type: 'tf', q: 'La Azúcar Morena Manuelita tiene un mínimo de 98% de sacarosa.', ans: true, exp: 'Verdadero. La Morena tiene sacarosa mínima del 98%.' },
+    { type: 'tf', q: 'La Azúcar Dilufácil tiene la misma granulometría que el Azúcar Alta Pureza.', ans: false, exp: 'Falso. Dilufácil tiene cristales MÁS FINOS que la Alta Pureza, siendo única en el mercado.' },
+    { type: 'tf', q: 'Todos los empaques del portafolio Manuelita tienen certificación de reciclabilidad del 100%.', ans: true, exp: 'Verdadero. Tanto los empaques plásticos como los de papel tienen 100% de reciclabilidad.' },
+    { type: 'tf', q: 'El Endulzante Free 0% Calorías contiene sacarina.', ans: false, exp: 'Falso. Free usa Estevia orgánica + Eritritol, ambos edulcorantes 100% naturales sin sacarina.' },
+    { type: 'tf', q: 'Una cucharadita de Azúcar Line endulza igual a dos cucharaditas de azúcar tradicional.', ans: true, exp: 'Verdadero. Line tiene mayor rendimiento: 1 cucharadita equivale a 2 de azúcar normal.' },
+    { type: 'tf', q: 'La Azúcar Dorada Natural de Manuelita es más procesada que la Alta Pureza.', ans: false, exp: 'Falso. La Dorada es MENOS procesada, conservando el color natural de la caña.' },
+    // Completar el espacio
+    { type: 'blank', q: 'El proceso de refinación del Azúcar Alta Pureza es libre de _____ (sulfitos).', blank: 'azufre', exp: 'Libre de Azufre (sulfitos) es el principal diferencial técnico de toda la línea Manuelita.' },
+    { type: 'blank', q: 'El empaque de papel de la Azúcar Dorada se degrada en _____ año(s), vs 150 años del plástico.', blank: '1', exp: 'El empaque de celulosa biodegradable se degrada en aproximadamente 1 año.' }
+  ]
+};
+
+/* ============================================================
+   ESTADO GLOBAL
+   ============================================================ */
+let ST = {
+  screen: 'home',
+  activeMod: null,
+  score: 0,
+  best: parseInt(localStorage.getItem('manu_best') || '0'),
+  quiz: { active: false, questions: [], idx: 0, answers: [], answered: false, blankVal: '' }
+};
+
+/* ============================================================
+   NAVEGACIÓN
+   ============================================================ */
+function goTo(screen, mod) {
+  ST.screen = screen;
+  if (mod) ST.activeMod = mod;
+  // update nav
+  ['home','modules','quiz','news'].forEach(id => {
+    const el = document.getElementById('nav-' + id);
+    if (el) el.classList.toggle('active', screen === id || (screen === 'mod-detail' && id === 'modules'));
+  });
+  render();
+}
+
+function startQuiz() {
+  ST.quiz.active = true;
+  ST.quiz.questions = shuffle(PORTFOLIO.quizzes);
+  ST.quiz.idx = 0;
+  ST.quiz.answers = [];
+  ST.quiz.answered = false;
+  ST.quiz.blankVal = '';
+  ST.score = 0;
+  ST.screen = 'quiz';
+  ['home','modules','news'].forEach(id => document.getElementById('nav-' + id)?.classList.remove('active'));
+  document.getElementById('nav-quiz')?.classList.add('active');
+  render();
+}
+
+/* ============================================================
+   RENDER PRINCIPAL
+   ============================================================ */
+function render() {
+  document.getElementById('hdr-score').textContent = ST.score;
+  const area = document.getElementById('content-area');
+  if (ST.screen === 'home') area.innerHTML = renderHome();
+  else if (ST.screen === 'modules') area.innerHTML = renderModules();
+  else if (ST.screen === 'mod-detail') area.innerHTML = renderDetail();
+  else if (ST.screen === 'quiz') area.innerHTML = renderQuiz();
+  else if (ST.screen === 'quiz-result') area.innerHTML = renderResult();
+  else if (ST.screen === 'news') area.innerHTML = renderNews();
+  bindAll();
+}
+
+/* ============================================================
+   HOME
+   ============================================================ */
+function renderHome() {
+  return `
+  <div class="hero">
+    <div class="hero-label">Equipo Comercial 2026</div>
+    <div class="hero-title">Mercaderistas &<br><span>Mercaimpulsadores</span></div>
+    <div class="hero-badge">
+      <i class="fa-solid fa-trophy"></i>
+      <div class="hero-badge-text"><strong>${ST.best}</strong>Mejor puntaje</div>
+    </div>
+  </div>
+
+  <div class="section-title">Líneas de Producto</div>
+  ${PORTFOLIO.modules.map(m => `
+  <div class="card card-tap mod-tile" data-nav="mod-detail" data-mod="${m.id}" style="border-left:4px solid ${m.color}">
+    <div class="mod-icon" style="background:${m.bg}">
+      <i class="fa-solid ${m.icon}" style="color:${m.color}"></i>
+    </div>
+    <div class="mod-info">
+      <h3>${m.name}</h3>
+      <p>${m.subtitle} · ${m.products.length} productos</p>
+    </div>
+    <i class="fa-solid fa-chevron-right mod-arrow"></i>
+  </div>`).join('')}
+
+  <div class="section-title" style="color:var(--orange);margin-top:6px">Zona de Juegos</div>
+  <div class="card card-tap game-tile" data-action="quiz">
+    <div class="game-icon"><i class="fa-solid fa-gamepad"></i></div>
+    <div class="game-info">
+      <h3>Evaluación de Conocimientos</h3>
+      <p>${PORTFOLIO.quizzes.length} preguntas · Gana y pierde puntos</p>
+    </div>
+    <i class="fa-solid fa-chevron-right mod-arrow"></i>
+  </div>
+
+  <div class="section-title" style="margin-top:6px">Guión de Impulso</div>
+  <div class="card card-tap mod-tile" data-nav="news" style="border-left:4px solid var(--dark-green);margin-bottom:6px">
+    <div class="mod-icon" style="background:rgba(61,94,21,0.1)">
+      <i class="fa-solid fa-comments" style="color:var(--dark-green)"></i>
+    </div>
+    <div class="mod-info">
+      <h3>Guión Dorada Natural</h3>
+      <p>Script de impulso en el lineal</p>
+    </div>
+    <i class="fa-solid fa-chevron-right mod-arrow"></i>
+  </div>`;
+}
+
+/* ============================================================
+   MÓDULOS (acordeón)
+   ============================================================ */
+function renderModules() {
+  return `
+  <div style="font-size:17px;font-weight:800;color:var(--dark-green);margin-bottom:14px">Portafolio de Productos</div>
+  ${PORTFOLIO.modules.map(m => `
+  <div class="accordion-item">
+    <button class="acc-head" data-acc="${m.id}" style="gap:11px">
+      <div class="acc-head-icon" style="background:${m.bg}">
+        <i class="fa-solid ${m.icon}" style="color:${m.color}"></i>
+      </div>
+      <span class="acc-head-text">${m.name}</span>
+      <i class="fa-solid fa-chevron-down chevron"></i>
+    </button>
+    <div class="acc-body" id="acc-body-${m.id}">
+      ${m.products.map(p => `
+      <div class="product-card">
+        <div class="product-name">
+          <span class="dot" style="background:${m.color}"></span>${p.name}
+        </div>
+        <div class="section-badge">Atributos</div>
+        <div class="tag-row">${p.atributos.slice(0,3).map(a => `<span class="tag tag-attr">${a}</span>`).join('')}</div>
+        <div class="section-badge">Usos</div>
+        <div class="tag-row">${p.usos.map(u => `<span class="tag tag-use">${u}</span>`).join('')}</div>
+        <div class="section-badge">Diferencial</div>
+        <div class="tag-row">${p.diferencial.slice(0,2).map(d => `<span class="tag tag-dif">${d}</span>`).join('')}</div>
+        <div class="tip-box" style="background:${m.bg};border-left:3px solid ${m.color}">
+          <div class="tip-label" style="color:${m.color}"><i class="fa-solid fa-lightbulb"></i> TIP</div>
+          <div class="tip-text">${p.tip}</div>
+        </div>
+      </div>`).join('')}
+      <div class="card card-tap" style="background:${m.color};border-radius:8px;padding:11px 14px;text-align:center;margin-top:4px" data-nav="mod-detail" data-mod="${m.id}">
+        <span style="color:#fff;font-weight:700;font-size:12px"><i class="fa-solid fa-arrow-right"></i> Ver detalle completo</span>
+      </div>
+    </div>
+  </div>`).join('')}
+
+  <div style="font-size:17px;font-weight:800;color:var(--dark-green);margin:16px 0 12px">Cuadro Comparativo</div>
+  <div class="card" style="overflow-x:auto;padding:10px">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Característica</th><th>Alta Pureza</th><th>Morena</th><th>Dorada</th><th>Blanca Natural</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${PORTFOLIO.comparativo.map(r => `
+        <tr>
+          <td>${r.char}</td>
+          <td>${fmtComp(r.ap)}</td>
+          <td>${fmtComp(r.mo)}</td>
+          <td>${fmtComp(r.do)}</td>
+          <td>${fmtComp(r.bn)}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function fmtComp(v) {
+  if (v === 'SÍ') return `<span class="yes-chip">✓ SÍ</span>`;
+  if (v === 'NO') return `<span class="no-chip">✗ NO</span>`;
+  return v;
+}
+
+/* ============================================================
+   DETALLE DE MÓDULO
+   ============================================================ */
+function renderDetail() {
+  const m = PORTFOLIO.modules.find(x => x.id === ST.activeMod);
+  if (!m) return renderHome();
+  return `
+  <div class="detail-header">
+    <button class="back-btn" data-nav="modules"><i class="fa-solid fa-arrow-left"></i></button>
+    <div>
+      <div class="detail-title">${m.name}</div>
+      <div class="detail-sub">${m.subtitle} · ${m.products.length} productos</div>
+    </div>
+  </div>
+
+  ${m.products.map((p, i) => `
+  <div class="prod-full card" style="margin-bottom:12px">
+    <div class="prod-full-head" style="background:${m.color}">
+      <div class="prod-full-num">${i + 1}</div>
+      <div>
+        <div class="prod-full-name">${p.name}</div>
+        <div style="color:rgba(255,255,255,0.75);font-size:10px;font-weight:500">${p.type}</div>
+      </div>
+    </div>
+    <div class="prod-full-body">
+      <div class="prod-section-label">Presentaciones</div>
+      <div class="tag-row">${(p.presentaciones || []).map(pr => `<span class="tag" style="background:rgba(96,141,35,0.1);color:var(--dark-green)">${pr}</span>`).join('')}</div>
+
+      <div class="prod-section-label">Atributos</div>
+      ${p.atributos.map(a => `<div class="check-row"><i class="fa-solid fa-check" style="color:${m.color}"></i><span>${a}</span></div>`).join('')}
+
+      <div class="prod-section-label">Usos</div>
+      ${p.usos.map(u => `<div class="check-row"><i class="fa-solid fa-arrow-right" style="color:var(--orange)"></i><span>${u}</span></div>`).join('')}
+
+      <div class="dif-box" style="background:${m.bg};margin-top:10px">
+        <div class="dif-title" style="color:${m.color}"><i class="fa-solid fa-star"></i> DIFERENCIAL CLAVE</div>
+        ${p.diferencial.map(d => `<div class="check-row"><i class="fa-solid fa-bolt" style="color:${m.color}"></i><span style="font-size:11px;color:#333">${d}</span></div>`).join('')}
+      </div>
+
+      ${p.competencia ? `<div style="margin-top:8px;font-size:11px;color:#888;display:flex;align-items:center;gap:5px"><i class="fa-solid fa-user-group" style="color:#bbb"></i><span><strong>Competencia:</strong> ${p.competencia}</span></div>` : ''}
+
+      ${p.certificaciones ? `
+      <div class="prod-section-label" style="margin-top:8px">Certificaciones</div>
+      <div class="tag-row">${p.certificaciones.map(c => `<span class="tag" style="background:#f0fdf4;color:#15803d;border:1px solid #86efac">${c}</span>`).join('')}</div>` : ''}
+
+      <div class="tip-full-box" style="background:${m.bg};border-left-color:${m.color};margin-top:10px">
+        <div class="tip-full-label" style="color:${m.color}"><i class="fa-solid fa-lightbulb"></i> TIP DE VENTA</div>
+        <div class="tip-full-text">${p.tip}</div>
+      </div>
+    </div>
+  </div>`).join('')}
+
+  <button class="next-btn" style="margin-bottom:4px" onclick="startQuiz()">
+    <i class="fa-solid fa-gamepad"></i> ¡Pon a prueba tu conocimiento!
+  </button>`;
+}
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+function renderQuiz() {
+  const qs = ST.quiz.questions;
+  const idx = ST.quiz.idx;
+  if (idx >= qs.length) { ST.screen = 'quiz-result'; return renderResult(); }
+  const q = qs[idx];
+  const pct = Math.round((idx / qs.length) * 100);
+  const typeBadge = q.type === 'mc' ? {label:'SELECCIÓN MÚLTIPLE',bg:'rgba(232,119,20,0.12)',c:'var(--dark-orange)'}
+    : q.type === 'tf' ? {label:'VERDADERO O FALSO',bg:'rgba(61,94,21,0.12)',c:'var(--dark-green)'}
+    : {label:'COMPLETAR EL ESPACIO',bg:'rgba(96,141,35,0.15)',c:'var(--green)'};
+
+  let optHtml = '';
+  if (q.type === 'mc') {
+    optHtml = q.opts.map((o, i) => `
+      <button class="opt-btn${ST.quiz.answered ? ' disabled' : ''}" data-opt="${i}">
+        <span class="opt-letter">${String.fromCharCode(65 + i)}</span>${o}
+      </button>`).join('');
+  } else if (q.type === 'tf') {
+    optHtml = `<div class="tf-row">
+      <button class="tf-btn verdadero${ST.quiz.answered ? ' disabled' : ''}" data-tf="true">
+        <i class="fa-solid fa-check"></i>Verdadero
+      </button>
+      <button class="tf-btn falso${ST.quiz.answered ? ' disabled' : ''}" data-tf="false">
+        <i class="fa-solid fa-xmark"></i>Falso
+      </button>
+    </div>`;
+  } else {
+    optHtml = `<div style="text-align:center;padding:8px 0">
+      <input class="blank-input" id="blank-input" type="text" placeholder="Escribe tu respuesta" value="${ST.quiz.blankVal}" ${ST.quiz.answered ? 'disabled' : ''}>
+      ${!ST.quiz.answered ? `<button class="next-btn" style="margin-top:10px" onclick="checkBlank()"><i class="fa-solid fa-paper-plane"></i> Responder</button>` : ''}
+    </div>`;
+  }
+
+  let feedbackHtml = '';
+  if (ST.quiz.lastFeedback) {
+    const ok = ST.quiz.lastFeedback.ok;
+    feedbackHtml = `<div class="feedback-box ${ok ? 'ok' : 'fail'}">
+      <i class="fa-solid ${ok ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+      <div><strong>${ok ? '¡Correcto! +10 pts' : 'Incorrecto -5 pts'}</strong><br>${ST.quiz.lastFeedback.exp}</div>
+    </div>
+    <button class="next-btn" onclick="nextQuestion()">
+      ${idx + 1 < qs.length ? 'Siguiente pregunta <i class="fa-solid fa-arrow-right"></i>' : 'Ver resultado <i class="fa-solid fa-flag-checkered"></i>'}
+    </button>`;
+  }
+
+  return `
+  <div class="quiz-topbar">
+    <span class="quiz-counter">Pregunta ${idx + 1} de ${qs.length}</span>
+    <div class="quiz-pts"><i class="fa-solid fa-star"></i><span>${ST.score}</span></div>
+  </div>
+  <div class="quiz-progress"><div class="quiz-progress-bar" style="width:${pct}%"></div></div>
+  <div class="quiz-type-badge" style="background:${typeBadge.bg};color:${typeBadge.c}">${typeBadge.label}</div>
+  <div class="quiz-question">${formatBlankQ(q)}</div>
+  ${optHtml}
+  ${feedbackHtml}`;
+}
+
+function formatBlankQ(q) {
+  if (q.type !== 'blank') return q.q;
+  return q.q.replace('_____', '<span style="border-bottom:2px solid var(--green);padding:0 20px;display:inline-block;min-width:80px">&nbsp;</span>');
+}
+
+function checkBlank() {
+  const input = document.getElementById('blank-input');
+  if (!input) return;
+  ST.quiz.blankVal = input.value;
+  const q = ST.quiz.questions[ST.quiz.idx];
+  const correct = input.value.trim().toLowerCase() === q.blank.toLowerCase();
+  applyAnswer(correct, q.exp);
+}
+
+function applyAnswer(correct, exp) {
+  if (ST.quiz.answered) return;
+  ST.quiz.answered = true;
+  if (correct) ST.score += 10; else ST.score = Math.max(0, ST.score - 5);
+  ST.quiz.answers.push(correct);
+  ST.quiz.lastFeedback = { ok: correct, exp };
+  document.getElementById('hdr-score').textContent = ST.score;
+  render();
+}
+
+function nextQuestion() {
+  ST.quiz.idx++;
+  ST.quiz.answered = false;
+  ST.quiz.lastFeedback = null;
+  ST.quiz.blankVal = '';
+  render();
+}
+
+function renderResult() {
+  const total = ST.quiz.questions.length;
+  const correct = ST.quiz.answers.filter(Boolean).length;
+  const pct = Math.round((correct / total) * 100);
+  const isRecord = ST.score > ST.best && correct > 0;
+  if (isRecord) { ST.best = ST.score; localStorage.setItem('manu_best', ST.best); }
+
+  let msg, bg, emoji;
+  if (pct <= 40) { msg = '¡Sigue practicando! Repasa los módulos de contenido y vuelve a intentarlo. ¡Tú puedes!'; bg = '#fef2f2'; emoji = '📚'; }
+  else if (pct <= 70) { msg = '¡Vas muy bien! Con un poco más de práctica dominarás todo el portafolio Manuelita.'; bg = '#fefce8'; emoji = '🌟'; }
+  else { msg = '¡Eres un experto Manuelita! Excelente dominio del portafolio. El equipo necesita más personas como tú.'; bg = '#f0fdf4'; emoji = '🏆'; confetti(); }
+
+  return `
+  <div class="result-hero" style="background:${bg}">
+    <div class="result-emoji">${emoji}</div>
+    <div class="result-pct" style="color:var(--dark-green)">${pct}%</div>
+    <div class="result-msg" style="color:#444">${msg}</div>
+    <div class="result-stats">
+      <div class="stat-item"><div class="stat-num" style="color:var(--green)">${correct}</div><div class="stat-label">Correctas</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-num" style="color:#dc2626">${total - correct}</div><div class="stat-label">Incorrectas</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-num" style="color:var(--orange)">${ST.score}</div><div class="stat-label">Puntos</div></div>
+    </div>
+  </div>
+
+  ${pct > 70 ? `<div class="celeb-banner">
+    <span style="color:#facc15;font-size:17px;font-weight:800">🎉 ¡Felicitaciones!</span>
+    <p>Superaste el 70%. ¡Eres parte del equipo élite Manuelita!</p>
+  </div>` : ''}
+
+  ${isRecord ? `<div class="record-badge"><i class="fa-solid fa-star" style="color:#f59e0b"></i> ¡Nuevo récord personal: ${ST.best} puntos!</div>` : ''}
+
+  <button class="action-btn primary" onclick="startQuiz()">
+    <i class="fa-solid fa-rotate-right"></i> Intentar de nuevo
+  </button>
+  <button class="action-btn secondary" data-nav="home">
+    <i class="fa-solid fa-house"></i> Volver al inicio
+  </button>`;
+}
+
+/* ============================================================
+   NOVEDADES + GUIÓN
+   ============================================================ */
+function renderNews() {
+  return `
+  <div style="font-size:17px;font-weight:800;color:var(--dark-green);margin-bottom:4px">Novedades & Guión</div>
+  <div style="font-size:11px;color:var(--text-muted);margin-bottom:14px">Actualizaciones y scripts de impulso 2026</div>
+
+  <!-- GUIÓN DE IMPULSO -->
+  <div class="section-title">Guión de Impulso – Dorada Natural</div>
+  <div class="guion-card">
+    <div class="guion-header" style="background:var(--dark-green)">
+      <i class="fa-solid fa-comments"></i>
+      <span>Script para lineal de azúcar blanca</span>
+    </div>
+    ${PORTFOLIO.guion.map(s => `
+    <div class="guion-step">
+      <div class="guion-step-icon" style="background:${s.iconBg};font-size:18px">${s.icon}</div>
+      <div class="guion-step-content">
+        <h4>${s.title}</h4>
+        <p>"${s.text}"</p>
+      </div>
+    </div>`).join('')}
+  </div>
+
+  <!-- NOVEDADES -->
+  <div class="section-title" style="margin-top:6px">Novedades 2026</div>
+
+  <!-- EDITAR AQUÍ: Noticia 1 -->
+  <div class="news-card">
+    <div class="news-head" style="background:var(--orange)">
+      <i class="fa-solid fa-star"></i>
+      <span>Lanzamiento · 2026</span>
+    </div>
+    <div class="news-body">
+      <div class="new-tag">NUEVO</div>
+      <h3>Azúcar Dorada Natural – Nueva subcategoría</h3>
+      <p>Manuelita crea la subcategoría DORADAS en el lineal. Menos procesada, empaque 100% en papel biodegradable. Argumento estrella: "Lo mejor del azúcar blanca, ahora más natural".</p>
+    </div>
+  </div>
+
+  <!-- EDITAR AQUÍ: Noticia 2 -->
+  <div class="news-card">
+    <div class="news-head" style="background:var(--dark-green)">
+      <i class="fa-solid fa-leaf"></i>
+      <span>Sostenibilidad · 2026</span>
+    </div>
+    <div class="news-body">
+      <h3>Empaque 100% Papel: solo 1 año de degradación</h3>
+      <p>Los empaques de Dorada Natural y Blanca Natural son los primeros azúcares en Colombia empacados totalmente en papel certificado. Se degradan en 1 año vs 150 años del plástico.</p>
+    </div>
+  </div>
+
+  <!-- EDITAR AQUÍ: Noticia 3 -->
+  <div class="news-card">
+    <div class="news-head" style="background:#1e6b3a">
+      <i class="fa-solid fa-certificate"></i>
+      <span>Producto · Cocina Creativa</span>
+    </div>
+    <div class="news-body">
+      <div class="new-tag">NUEVA</div>
+      <h3>Azúcar Pulverizada – Ingresa al portafolio</h3>
+      <p>Mezcla de azúcar refinado 5X y almidón de maíz. Especial para repostería, cremados y decoración. Única diferenciada de Colombina e Incauca con proceso libre de azufre.</p>
+    </div>
+  </div>
+
+  <!-- EDITAR AQUÍ: Noticia 4 -->
+  <div class="news-card">
+    <div class="news-head" style="background:var(--orange)">
+      <i class="fa-solid fa-heart-pulse"></i>
+      <span>Dulce Bienestar · Endulzantes</span>
+    </div>
+    <div class="news-body">
+      <h3>Free 0% – Nueva fórmula mejorada</h3>
+      <p>El Endulzante Free tiene nueva fórmula con menos sabor residual de la estevia. Sigue siendo el único APTO PARA DIABÉTICOS del portafolio Manuelita con 0% de calorías.</p>
+    </div>
+  </div>
+
+  <!-- TIP ADMINISTRADOR -->
+  <div class="admin-tip">
+    <h4>💡 Para el administrador</h4>
+    <p>Edita las tarjetas de arriba directamente en el HTML buscando los comentarios &lt;!-- EDITAR AQUÍ --&gt; para actualizar novedades sin conocimientos técnicos.</p>
+  </div>`;
+}
+
+/* ============================================================
+   BIND EVENTOS
+   ============================================================ */
+function bindAll() {
+  // Nav data-nav
+  document.querySelectorAll('[data-nav]').forEach(el => {
+    el.addEventListener('click', () => {
+      const nav = el.dataset.nav;
+      const mod = el.dataset.mod;
+      if (mod) { ST.activeMod = mod; ST.screen = 'mod-detail'; }
+      else ST.screen = nav;
+      ['home','modules','quiz','news'].forEach(id => {
+        document.getElementById('nav-' + id)?.classList.toggle('active',
+          ST.screen === id || (ST.screen === 'mod-detail' && id === 'modules'));
+      });
+      render();
+    });
+  });
+
+  // Quiz start
+  document.querySelectorAll('[data-action="quiz"]').forEach(el => {
+    el.addEventListener('click', startQuiz);
+  });
+
+  // Accordion
+  document.querySelectorAll('[data-acc]').forEach(el => {
+    el.addEventListener('click', () => {
+      const id = el.dataset.acc;
+      const body = document.getElementById('acc-body-' + id);
+      const open = body.classList.contains('open');
+      document.querySelectorAll('.acc-body').forEach(b => b.classList.remove('open'));
+      document.querySelectorAll('.acc-head').forEach(h => h.classList.remove('open'));
+      if (!open) { body.classList.add('open'); el.classList.add('open'); }
+    });
+  });
+
+  // MC options
+  document.querySelectorAll('.opt-btn[data-opt]').forEach(el => {
+    el.addEventListener('click', () => {
+      if (ST.quiz.answered) return;
+      const i = parseInt(el.dataset.opt);
+      const q = ST.quiz.questions[ST.quiz.idx];
+      const correct = i === q.ans;
+      // Visual feedback immediately
+      document.querySelectorAll('.opt-btn').forEach(b => b.classList.add('disabled'));
+      el.classList.add(correct ? 'correct' : 'wrong');
+      if (!correct) {
+        document.querySelectorAll('.opt-btn')[q.ans]?.classList.add('correct');
+      }
+      applyAnswer(correct, q.exp);
+    });
+  });
+
+  // TF
+  document.querySelectorAll('.tf-btn[data-tf]').forEach(el => {
+    el.addEventListener('click', () => {
+      if (ST.quiz.answered) return;
+      const val = el.dataset.tf === 'true';
+      const q = ST.quiz.questions[ST.quiz.idx];
+      const correct = val === q.ans;
+      document.querySelectorAll('.tf-btn').forEach(b => b.classList.add('disabled'));
+      el.classList.add(correct ? 'correct' : 'wrong');
+      if (!correct) {
+        document.querySelectorAll(`.tf-btn[data-tf="${q.ans}"]`).forEach(b => b.classList.add('correct'));
+      }
+      applyAnswer(correct, q.exp);
+    });
+  });
+
+  // Blank input enter
+  const binput = document.getElementById('blank-input');
+  if (binput) {
+    binput.addEventListener('input', e => { ST.quiz.blankVal = e.target.value; });
+    binput.addEventListener('keydown', e => { if (e.key === 'Enter' && !ST.quiz.answered) checkBlank(); });
+  }
+}
+
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function confetti() {
+  const colors = ['#608d23','#e87714','#facc15','#3d5e15','#f87171'];
+  for (let i = 0; i < 40; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.cssText = `left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};animation:confetti-fall ${1.5+Math.random()*2}s ease-out forwards;animation-delay:${Math.random()*0.5}s;transform:rotate(${Math.random()*360}deg)`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }, i * 30);
+  }
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+render();
+</script>
+</body>
+</html>
